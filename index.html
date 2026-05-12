@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sonia 💅</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Cinzel+Decorative:wght@400;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --rose: #e8a0b0;
+  --gold: #d4a855;
+  --deep: #1a0a10;
+  --blush: #f5dde5;
+  --champagne: #f7e7c6;
+  --mauve: #8b4a6b;
+  --cream: #fdf6f0;
+}
+
+body {
+  background: var(--deep);
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── LUXURY BG ── */
+.bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 0% 0%, #3d0a1e 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, #2a0d18 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, #1f0a14 0%, transparent 70%),
+    #120508;
+}
+
+/* Gold particle dust */
+.dust { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.dust-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: dustFloat linear infinite;
+  opacity: 0;
+}
+@keyframes dustFloat {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── STAGES ── */
+.stage { display: none; width: 100vw; height: 100vh; align-items: center; justify-content: center; flex-direction: column; position: relative; z-index: 1; }
+.stage.active { display: flex; animation: stageReveal 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+@keyframes stageReveal { from { opacity:0; transform: scale(0.9) translateY(30px); } to { opacity:1; transform: scale(1) translateY(0); } }
+
+/* ══════════════════════════
+   STAGE 1 — PERFUME REVEAL
+══════════════════════════ */
+#s1 { gap: 0; }
+
+.s1-top {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.s1-eyebrow {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 8px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  animation: fadeSlideUp 1s ease 0.2s both;
+}
+
+.s1-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  color: var(--blush);
+  line-height: 1.2;
+  animation: fadeSlideUp 1s ease 0.4s both;
+}
+
+.s1-title span { color: var(--gold); }
+
+@keyframes fadeSlideUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+/* Perfume bottle SVG area */
+.perfume-wrap {
+  position: relative;
+  width: 160px; height: 240px;
+  cursor: pointer;
+  animation: gentleFloat 4s ease-in-out infinite, fadeSlideUp 1s ease 0.6s both;
+  margin: 10px 0;
+}
+@keyframes gentleFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+
+.perfume-bottle {
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 20px 60px rgba(212,168,85,0.4)) drop-shadow(0 0 30px rgba(232,160,176,0.3));
+  transition: filter 0.3s;
+}
+.perfume-wrap:hover .perfume-bottle { filter: drop-shadow(0 20px 80px rgba(212,168,85,0.7)) drop-shadow(0 0 50px rgba(232,160,176,0.5)); }
+
+.perfume-glow {
+  position: absolute; inset: -30px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(212,168,85,0.15) 0%, transparent 70%);
+  animation: glowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glowPulse { 0%,100%{opacity:0.5;} 50%{opacity:1;} }
+
+/* Spray particles */
+.spray { position: absolute; top: 10px; right: -10px; pointer-events: none; }
+.spray-dot {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--rose);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.tap-cue {
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: rgba(212,168,85,0.6);
+  text-transform: uppercase;
+  margin-top: 20px;
+  animation: breathe 2s ease-in-out infinite, fadeSlideUp 1s ease 1s both;
+}
+@keyframes breathe { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+/* ══════════════════════════
+   STAGE 2 — LIPSTICK SCRATCH
+══════════════════════════ */
+#s2 { gap: 24px; padding: 20px; }
+
+.s2-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem, 4vw, 1.6rem);
+  color: var(--blush);
+  text-align: center;
+  letter-spacing: 2px;
+}
+.s2-label span { color: var(--gold); font-style: italic; }
+
+.card-outer {
+  position: relative;
+  border-radius: 28px;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
+  box-shadow: 0 0 60px rgba(212,168,85,0.3), 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.scratch-reveal {
+  width: 300px; height: 190px;
+  background: linear-gradient(135deg, #1f0a14, #2d0d1c);
+  border-radius: 26px;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  gap: 12px; padding: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.reveal-diamonds {
+  position: absolute; top: 10px; right: 14px;
+  font-size: 1.2rem; opacity: 0.3;
+}
+
+.reveal-icon { font-size: 2.8rem; }
+
+.reveal-wish {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  color: var(--champagne);
+  text-align: center;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+canvas#scratchCanvas {
+  position: absolute; inset: 0;
+  border-radius: 26px;
+  cursor: crosshair;
+}
+
+.scratch-progress {
+  width: 260px; height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px; overflow: hidden;
+}
+.scratch-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+.scratch-hint {
+  font-size: 0.7rem; letter-spacing: 4px;
+  color: rgba(212,168,85,0.5); text-transform: uppercase;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+/* ══════════════════════════
+   STAGE 3 — GIFT BOX
+══════════════════════════ */
+#s3 { gap: 28px; }
+
+.s3-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  color: var(--blush);
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.gifts-row { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+
+.gift-box {
+  width: 100px; height: 100px;
+  background: linear-gradient(135deg, #8b1a4a, #c2185b);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(194,24,91,0.3);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+  overflow: hidden;
+}
+.gift-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+.gift-box:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 20px 60px rgba(194,24,91,0.5); }
+.gift-box.opened { background: linear-gradient(135deg, #2d0a1e, #1a0510); cursor: default; transform: scale(0.95); }
+.gift-box.opened:hover { transform: scale(0.95); }
+
+.ribbon-cross::before, .ribbon-cross::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+}
+.ribbon-cross::before { width: 12px; height: 100%; left: 50%; transform: translateX(-50%); }
+.ribbon-cross::after { width: 100%; height: 12px; top: 50%; transform: translateY(-50%); }
+
+.gift-msg {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--champagne);
+  text-align: center;
+  max-width: 320px;
+  line-height: 1.5;
+  font-style: italic;
+  min-height: 50px;
+  padding: 0 20px;
+}
+
+.gifts-progress {
+  font-size: 0.7rem; letter-spacing: 4px;
+  color: rgba(212,168,85,0.6); text-transform: uppercase;
+}
+
+/* ══════════════════════════
+   STAGE 4 — FINAL
+══════════════════════════ */
+#s4 { gap: 0; padding: 30px 20px; overflow-y: auto; }
+
+.crown { font-size: 4rem; animation: crownFloat 3s ease-in-out infinite; margin-bottom: 10px; }
+@keyframes crownFloat { 0%,100%{transform:translateY(0) rotate(-5deg);} 50%{transform:translateY(-15px) rotate(5deg);} }
+
+.final-for {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.75rem; letter-spacing: 8px;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.final-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  background: linear-gradient(135deg, var(--champagne), var(--gold), var(--rose), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 300% auto;
+  animation: shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 30px rgba(212,168,85,0.4));
+  line-height: 1;
+  margin-bottom: 6px;
+}
+@keyframes shimmer { 0%{background-position:0% center;} 100%{background-position:300% center;} }
+
+.final-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 3.5vw, 1.5rem);
+  color: var(--blush); font-style: italic;
+  margin-bottom: 28px;
+}
+
+.wish-card {
+  background: linear-gradient(135deg, rgba(232,160,176,0.08), rgba(212,168,85,0.06));
+  border: 1px solid rgba(212,168,85,0.2);
+  border-radius: 24px;
+  padding: 28px 30px;
+  max-width: 380px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.wish-card::before {
+  content: '✦';
+  position: absolute; top: 14px; right: 18px;
+  color: var(--gold); opacity: 0.3; font-size: 1.4rem;
+}
+.wish-card::after {
+  content: '✦';
+  position: absolute; bottom: 14px; left: 18px;
+  color: var(--rose); opacity: 0.3; font-size: 1rem;
+}
+
+.wish-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
+  color: var(--champagne);
+  line-height: 1.8;
+  font-style: italic;
+  text-align: center;
+}
+
+.sign {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold); font-size: 0.95rem;
+  opacity: 0.7; margin-top: 14px;
+  font-style: italic;
+}
+
+.final-emojis {
+  display: flex; gap: 14px; font-size: 2rem;
+  margin-bottom: 20px;
+}
+.final-emojis span { animation: emojiDance 1.5s ease-in-out infinite; }
+.final-emojis span:nth-child(1) { animation-delay: 0s; }
+.final-emojis span:nth-child(2) { animation-delay: 0.2s; }
+.final-emojis span:nth-child(3) { animation-delay: 0.4s; }
+.final-emojis span:nth-child(4) { animation-delay: 0.6s; }
+.final-emojis span:nth-child(5) { animation-delay: 0.8s; }
+@keyframes emojiDance { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-10px) scale(1.2);} }
+
+#replayBtn {
+  padding: 14px 36px;
+  background: transparent;
+  border: 1px solid rgba(212,168,85,0.5);
+  border-radius: 99px;
+  color: var(--gold);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+#replayBtn:hover { background: rgba(212,168,85,0.1); border-color: var(--gold); box-shadow: 0 0 30px rgba(212,168,85,0.2); }
+
+/* ── NEXT BTN ── */
+.next-btn {
+  padding: 14px 38px;
+  background: linear-gradient(135deg, var(--gold), #c2915a);
+  border: none; border-radius: 99px;
+  color: #1a0a10;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 4px; text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(212,168,85,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  opacity: 0; pointer-events: none;
+}
+.next-btn.ready { opacity: 1; pointer-events: all; animation: fadeSlideUp 0.5s ease forwards; }
+.next-btn:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(212,168,85,0.6); }
+
+/* ── CONFETTI ── */
+.petal {
+  position: fixed; pointer-events: none; z-index: 200;
+  animation: petalFall linear forwards;
+  border-radius: 50% 0 50% 0;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(-30px) rotateZ(0deg) rotateX(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotateZ(540deg) rotateX(180deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="dust" id="dust"></div>
+
+
+
+<!-- ══ STAGE 1: PERFUME REVEAL ══ -->
+<div class="stage active" id="s1">
+  <div class="s1-top">
+    <div class="s1-eyebrow">A Special Delivery For</div>
+    <div class="s1-title">The Gorgeous <span>Sonia</span> ✨</div>
+  </div>
+
+  <div class="perfume-wrap" onclick="openPerfume()" id="perfumeWrap">
+    <div class="perfume-glow"></div>
+    <svg class="perfume-bottle" viewBox="0 0 160 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bottle body -->
+      <rect x="30" y="90" width="100" height="130" rx="16" fill="url(#bottleGrad)"/>
+      <!-- Shine -->
+      <rect x="42" y="100" width="20" height="80" rx="10" fill="rgba(255,255,255,0.12)"/>
+      <!-- Label area -->
+      <rect x="38" y="130" width="84" height="60" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(212,168,85,0.4)" stroke-width="1"/>
+      <!-- Label text decorative -->
+      <line x1="48" y1="150" x2="112" y2="150" stroke="rgba(212,168,85,0.5)" stroke-width="0.8"/>
+      <line x1="48" y1="165" x2="112" y2="165" stroke="rgba(212,168,85,0.3)" stroke-width="0.5"/>
+      <line x1="48" y1="178" x2="112" y2="178" stroke="rgba(212,168,85,0.2)" stroke-width="0.5"/>
+      <!-- S monogram -->
+      <text x="80" y="160" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="18" fill="rgba(212,168,85,0.9)" font-style="italic">Sonia</text>
+      <!-- Neck -->
+      <rect x="58" y="60" width="44" height="34" rx="8" fill="url(#neckGrad)"/>
+      <!-- Cap -->
+      <rect x="48" y="40" width="64" height="26" rx="10" fill="url(#capGrad)"/>
+      <!-- Nozzle -->
+      <rect x="76" y="28" width="8" height="16" rx="3" fill="rgba(212,168,85,0.8)"/>
+      <!-- Top diamond -->
+      <circle cx="80" cy="26" r="5" fill="rgba(232,160,176,0.9)"/>
+
+      <defs>
+        <linearGradient id="bottleGrad" x1="30" y1="90" x2="130" y2="220" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#e8c4d0"/>
+          <stop offset="40%" stop-color="#f5e0e8"/>
+          <stop offset="100%" stop-color="#c9a0b8"/>
+        </linearGradient>
+        <linearGradient id="neckGrad" x1="58" y1="60" x2="102" y2="94" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#d4a855"/>
+          <stop offset="100%" stop-color="#b8882a"/>
+        </linearGradient>
+        <linearGradient id="capGrad" x1="48" y1="40" x2="112" y2="66" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#e8c060"/>
+          <stop offset="100%" stop-color="#c09030"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <!-- Spray dots -->
+    <div class="spray" id="sprayArea"></div>
+  </div>
+
+  <div class="tap-cue">✦ tap to begin ✦</div>
+</div>
+
+<!-- ══ STAGE 2: SCRATCH ══ -->
+<div class="stage" id="s2">
+  <div class="s2-label">A Secret Wish<br><span>just for you, Sonia</span> 💌</div>
+
+  <div class="card-outer">
+    <div class="scratch-reveal">
+      <div class="reveal-diamonds">💎💎</div>
+      <div class="reveal-icon">👑</div>
+      <div class="reveal-wish">
+        "You don't just walk into a room,<br>you make every room better."
+      </div>
+    </div>
+    <canvas id="scratchCanvas" width="300" height="190"></canvas>
+  </div>
+
+  <div class="scratch-progress"><div class="scratch-fill" id="scratchFill"></div></div>
+  <div class="scratch-hint">✦ scratch away ✦</div>
+  <button class="next-btn" id="scratchNext" onclick="goTo(3)">Open Your Gifts →</button>
+</div>
+
+<!-- ══ STAGE 3: GIFTS ══ -->
+<div class="stage" id="s3">
+  <div class="s3-label">Pick Your Birthday Gifts 🎁</div>
+  <div class="gifts-row">
+    <div class="gift-box ribbon-cross" id="g1" onclick="openGift(1)">🎁</div>
+    <div class="gift-box ribbon-cross" id="g2" onclick="openGift(2)">🎀</div>
+    <div class="gift-box ribbon-cross" id="g3" onclick="openGift(3)">🎁</div>
+  </div>
+  <div class="gift-msg" id="giftMsg">✦ Tap a gift to open it ✦</div>
+  <div class="gifts-progress" id="giftsProgress">0 / 3 opened</div>
+  <button class="next-btn" id="giftNext" onclick="goTo(4)">See Your Final Surprise ✨</button>
+</div>
+
+<!-- ══ STAGE 4: FINAL ══ -->
+<div class="stage" id="s4">
+  <div class="crown">👑</div>
+  <div class="final-for">Today We Celebrate</div>
+  <div class="final-name">Sonia</div>
+  <div class="final-sub">The most glamorous girl in the room</div>
+
+  <div class="final-emojis">
+    <span>💅</span><span>🌹</span><span>🎂</span><span>✨</span><span>💎</span>
+  </div>
+
+  <div class="wish-card">
+    <div class="wish-text">
+      "Happy Birthday, Sonia! 🎂<br><br>
+      Here's to a woman who turns heads, sets trends, and lights up every room she walks into.
+      May this year bring you everything you desire — the glam, the love, the joy, and all the magic
+      that you so beautifully deserve. You are truly one of a kind. 💖"
+    </div>
+    <div class="sign">— With love & golden wishes 🌹</div>
+  </div>
+
+  <button id="replayBtn" onclick="restart()">↺ Replay the Magic</button>
+</div>
+
+<script>
+// ── DUST PARTICLES ──
+const dustEl = document.getElementById('dust');
+for (let i = 0; i < 35; i++) {
+  const d = document.createElement('div');
+  d.className = 'dust-particle';
+  const size = 1 + Math.random() * 3;
+  d.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    animation-duration:${8 + Math.random()*12}s;
+    animation-delay:${Math.random()*10}s;
+    opacity:${0.3 + Math.random()*0.4};
+  `;
+  dustEl.appendChild(d);
+}
+
+// ── STAGE NAV ──
+function goTo(n) {
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  if (n === 2) initScratch();
+  if (n === 4) { launchPetals(); setTimeout(launchPetals, 1800); }
+}
+
+function restart() {
+  scratchDone = false;
+  giftsOpened = 0;
+  document.getElementById('scratchFill').style.width = '0%';
+  document.getElementById('scratchNext').classList.remove('ready');
+  document.getElementById('giftNext').classList.remove('ready');
+  document.getElementById('giftMsg').textContent = '✦ Tap a gift to open it ✦';
+  document.getElementById('giftsProgress').textContent = '0 / 3 opened';
+  [1,2,3].forEach(i => {
+    const g = document.getElementById('g'+i);
+    g.classList.remove('opened');
+    g.onclick = () => openGift(i);
+    g.textContent = i === 2 ? '🎀' : '🎁';
+  });
+  goTo(1);
+}
+
+// ── STAGE 1: PERFUME ──
+function openPerfume() {
+  const wrap = document.getElementById('perfumeWrap');
+  wrap.style.animation = 'none';
+  wrap.style.transform = 'scale(1.15)';
+  wrap.style.transition = 'transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+  // Spray effect
+  const spray = document.getElementById('sprayArea');
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      const dot = document.createElement('div');
+      dot.className = 'spray-dot';
+      dot.style.cssText = `
+        left:${Math.random()*60}px;
+        top:${Math.random()*40}px;
+        opacity:1;
+        transition:all 0.8s ease;
+        background: hsl(${330 + Math.random()*30},70%,${60+Math.random()*20}%);
+      `;
+      spray.appendChild(dot);
+      setTimeout(() => { dot.style.opacity = '0'; dot.style.transform = `translate(${Math.random()*40-10}px,${-30-Math.random()*30}px) scale(0)`; }, 50);
+      setTimeout(() => dot.remove(), 900);
+    }, i * 60);
+  }
+  launchPetals(15);
+  setTimeout(() => goTo(2), 900);
+}
+
+// ── STAGE 2: SCRATCH ──
+let scratchDone = false;
+let sCtx;
+
+function initScratch() {
+  const canvas = document.getElementById('scratchCanvas');
+  sCtx = canvas.getContext('2d');
+
+  // Silver-rose scratch layer
+  const g = sCtx.createLinearGradient(0, 0, 300, 190);
+  g.addColorStop(0, '#9c6a7a');
+  g.addColorStop(0.5, '#c4a0b0');
+  g.addColorStop(1, '#8b5a6e');
+  sCtx.fillStyle = g;
+  sCtx.fillRect(0, 0, 300, 190);
+
+  // Decorative text on scratch layer
+  sCtx.fillStyle = 'rgba(255,220,230,0.6)';
+  sCtx.font = '700 13px Quicksand, sans-serif';
+  sCtx.textAlign = 'center';
+  sCtx.fillText('✦  SCRATCH TO REVEAL  ✦', 150, 88);
+  sCtx.font = '500 11px Quicksand, sans-serif';
+  sCtx.fillText('💅  A Message From the Heart  💅', 150, 112);
+
+  sCtx.globalCompositeOperation = 'destination-out';
+
+  let drawing = false;
+  const pos = e => {
+    const r = canvas.getBoundingClientRect();
+    return e.touches
+      ? { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top }
+      : { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  const draw = e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const {x, y} = pos(e);
+    sCtx.beginPath();
+    sCtx.arc(x, y, 32, 0, Math.PI * 2);
+    sCtx.fill();
+    checkProgress();
+  };
+
+  canvas.addEventListener('mousedown', e => { drawing = true; draw(e); });
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', () => drawing = false);
+  canvas.addEventListener('touchstart', e => { drawing = true; draw(e); }, {passive:false});
+  canvas.addEventListener('touchmove', draw, {passive:false});
+  canvas.addEventListener('touchend', () => drawing = false);
+}
+
+function checkProgress() {
+  const data = sCtx.getImageData(0, 0, 300, 190).data;
+  let t = 0;
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 128) t++;
+  const pct = Math.min(100, Math.round(t / (300 * 190) * 100));
+  document.getElementById('scratchFill').style.width = pct + '%';
+  if (pct > 50 && !scratchDone) {
+    scratchDone = true;
+    sCtx.clearRect(0, 0, 300, 190);
+    document.getElementById('scratchFill').style.width = '100%';
+    launchPetals(20);
+    document.getElementById('scratchNext').classList.add('ready');
+  }
+}
+
+// ── STAGE 3: GIFTS ──
+let giftsOpened = 0;
+const giftMessages = [
+  "💅 Gift 1: A lifetime of confidence to own every room you walk into!",
+  "🌹 Gift 2: Endless love, laughter & memories with the people who adore you!",
+  "✨ Gift 3: A year full of glam, growth & everything your beautiful heart desires!"
+];
+
+function openGift(n) {
+  const g = document.getElementById('g' + n);
+  if (g.classList.contains('opened')) return;
+  g.classList.add('opened');
+  g.onclick = null;
+  g.textContent = ['💅','🌹','✨'][n-1];
+  giftsOpened++;
+  document.getElementById('giftMsg').textContent = giftMessages[n - 1];
+  document.getElementById('giftsProgress').textContent = `${giftsOpened} / 3 opened`;
+  launchPetals(12);
+  if (giftsOpened === 3) {
+    setTimeout(() => document.getElementById('giftNext').classList.add('ready'), 600);
+  }
+}
+
+// ── PETALS / CONFETTI ──
+function launchPetals(count = 40) {
+  const colors = ['#e8a0b0','#d4a855','#f5dde5','#c2185b','#f7e7c6','#8b4a6b','#ffd700','#ff9eb5'];
+  const emojis = ['✦','🌸','💕','✿','❋'];
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const useEmoji = Math.random() > 0.6;
+      if (useEmoji) {
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.fontSize = (12 + Math.random() * 16) + 'px';
+        p.style.background = 'none';
+      } else {
+        const w = 6 + Math.random() * 10;
+        p.style.width = w + 'px';
+        p.style.height = w * 0.6 + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      }
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.top = '-30px';
+      p.style.animationDuration = (3 + Math.random() * 4) + 's';
+      p.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 8000);
+    }, i * 60);
+  }
+}
+</script>
+</body>
+</html>
